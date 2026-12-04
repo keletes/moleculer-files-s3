@@ -8,6 +8,7 @@
 - **`dist/` is not tracked.** The release builds it (`@semantic-release/exec` runs `yarn build`) and publishes it in the package; `package.json` `version` stays `0.0.0-development`. Do NOT commit `dist/`.
 - `yarn.lock` is committed (CI installs with `--frozen-lockfile`).
 - `moleculer` and `@keletes/moleculer-files` are peer dependencies; `@keletes/moleculer-files` is also a devDependency (`^0.3.0`, from GitHub Packages), bump it when the base releases something the driver needs.
+- **DRY:** reuse or extend an existing helper, component or pattern of this repo before writing a new block; extract a shared one rather than copying a block a second time; when deduplicating a delicate path, write tests that pin its current behaviour first. Every behaviour change ships with tests that would fail without it.
 
 ## Commands
 
