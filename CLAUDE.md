@@ -45,7 +45,7 @@ On a release, semantic-release builds `dist/`, tags `vX.Y.Z`, publishes a GitHub
 
 `tag.yml` creates the tag/release with the GitHub App token (org secrets `DEPLOY_APP_ID`, `DEPLOY_APP_PRIVATE_KEY`) and publishes with the workflow `GITHUB_TOKEN` (`packages: write`). Node 22 is required for `yarn install`.
 
-`.github/dependabot.yml` enables Dependabot security updates only (`open-pull-requests-limit: 0`), with `fix(deps)`/`chore(deps)` title prefixes so the PR-title check passes.
+Dependabot is security-only (`open-pull-requests-limit: 0`), grouped into one PR per ecosystem (minor+patch; majors separate), titles `fix(deps)`/`chore(deps)` (`.github/dependabot.yml`).
 
 ## Branching: check merge status first
 

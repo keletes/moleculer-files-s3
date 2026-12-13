@@ -1,4 +1,4 @@
-# Security updates only: version updates are disabled (open-pull-requests-limit: 0), titles follow Conventional Commits.
+# Security updates only, grouped into one PR per ecosystem (minor+patch); version updates disabled, titles follow Conventional Commits.
 version: 2
 registries:
   npm-github:
@@ -15,6 +15,11 @@ updates:
     commit-message:
       prefix: "fix(deps)"
       prefix-development: "chore(deps)"
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -22,3 +27,8 @@ updates:
     open-pull-requests-limit: 0
     commit-message:
       prefix: "fix(deps)"
+    groups:
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+        update-types: [minor, patch]
